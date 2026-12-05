@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f6ff">
+<noscript><style>#boot{display:none}</style></noscript>
+<title>Tushti Savarn | AI/ML, GenAI & Software Engineer</title>
+<meta name="description" content="Tushti Savarn: MCA 2027 student and AI/ML, GenAI and software developer. RAG apps, recommenders, projects, experience and contact.">
+<meta property="og:title" content="Tushti Savarn | AI/ML, GenAI & Software Engineer">
+<meta property="og:description" content="RAG apps, recommenders and full-stack projects. Open to SDE, AI/ML and GenAI roles.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tushtisavarn.github.io/">
+<meta property="og:image" content="https://tushtisavarn.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tushtisavarn.github.io/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%2790%27 font-size=%2790%27%3E⭐%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Silkscreen:wght@400;700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#FF8FD0;--lilac:#B9A3FF;--ice:#9BF0FF;--lime:#D8FF5E;--ink:#2A1A4A;--paper:#FBF8FF}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);line-height:1.6;font-size:17px;
+ background:radial-gradient(circle at 15% 10%,var(--ice) 0,transparent 40%),radial-gradient(circle at 85% 30%,var(--pink) 0,transparent 40%),radial-gradient(circle at 30% 90%,var(--lilac) 0,transparent 45%),var(--paper);
+ background-attachment:fixed}
+a{color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+.pix{font-family:Silkscreen,monospace}
+/* HUD */
+#hud{position:sticky;top:0;z-index:10;background:var(--ink);color:#fff;padding:10px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:13px}
+#hud .bar{flex:1;min-width:120px;height:14px;background:#4a3a72;border:2px solid #fff;border-radius:99px;overflow:hidden}
+#hud .fill{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--lime));transition:width .4s}
+#badges{display:flex;gap:6px}
+.badge{filter:grayscale(1) opacity(.35);font-size:18px;transition:.3s}
+.badge.on{filter:none;transform:scale(1.2)}
+#mode{background:var(--lime);color:var(--ink);border:2px solid #fff;border-radius:6px;padding:4px 10px;font:inherit;font-weight:700;cursor:pointer}
+nav{display:flex;gap:10px;flex-wrap:wrap;padding:16px 0}
+nav a{background:#fff;border:2px solid var(--ink);border-radius:99px;padding:4px 14px;text-decoration:none;font-weight:800;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
+nav a:hover{background:var(--lime)}
+/* hero */
+header{padding:36px 0 28px}
+.tag{display:inline-block;background:var(--lime);border:2px solid var(--ink);padding:2px 12px;font-size:12px;box-shadow:3px 3px 0 var(--ink)}
+h1{font-family:Silkscreen,monospace;font-size:clamp(2.2rem,8vw,4.4rem);line-height:1.05;margin:16px 0;
+ background:linear-gradient(100deg,#ff5fc1,#8f6bff,#34d9f2,#ff5fc1);background-size:300% 100%;
+ -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.5px var(--ink);animation:holo 6s linear infinite}
+@keyframes holo{to{background-position:300% 0}}
+header p{max-width:52ch;font-size:1.1rem}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{font-family:Silkscreen,monospace;font-size:14px;padding:10px 18px;border:2px solid var(--ink);background:var(--pink);color:var(--ink);text-decoration:none;box-shadow:4px 4px 0 var(--ink);cursor:pointer;display:inline-block}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.alt{background:var(--ice)}
+/* windows */
+section{padding:30px 0;position:relative}
+h2{font-family:Silkscreen,monospace;font-size:1.5rem;margin-bottom:16px}
+.win{background:#fff;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);margin-bottom:22px}
+.win>.title{background:linear-gradient(90deg,var(--lilac),var(--pink));border-bottom:2px solid var(--ink);padding:6px 12px;display:flex;justify-content:space-between;font-family:Silkscreen,monospace;font-size:13px}
+.win .body{padding:18px}
+.win p{margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.chips span{background:var(--paper);border:2px solid var(--ink);border-radius:99px;padding:0 10px;font-size:13px;font-weight:700}
+.more{display:none;border-top:2px dashed var(--ink);margin-top:12px;padding-top:12px}
+.open .more{display:block}
+ul{padding-left:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+/* stars */
+.star{position:absolute;right:8px;top:8px;background:none;border:0;font-size:26px;cursor:pointer;animation:bob 2s ease-in-out infinite}
+.star.got{animation:none;opacity:.25;cursor:default}
+body.rec .star,body.rec #badges,body.rec .bar,body.rec #lvl,body.rec #xpt{display:none}
+@keyframes bob{50%{transform:translateY(-6px) rotate(15deg)}}
+#toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,120px);background:var(--ink);color:var(--lime);padding:10px 18px;border-radius:8px;font-family:Silkscreen,monospace;font-size:13px;transition:.4s;z-index:20;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+footer{padding:30px 0 70px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.links{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn.sm{font-size:12px;padding:6px 12px;box-shadow:3px 3px 0 var(--ink);font-weight:400}
+
+/* graphics + motion */
+header{position:relative}
+.cd-wrap{position:absolute;right:0;top:30px;animation:float 5s ease-in-out infinite}
+.cd{width:190px;height:190px;border-radius:50%;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);position:relative;animation:spin 9s linear infinite;
+ background:conic-gradient(#ff8fd0,#b9a3ff,#9bf0ff,#d8ff5e,#ff8fd0,#b9a3ff,#9bf0ff,#ff8fd0)}
+.cd::before{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.7) 50%,transparent 60%)}
+.cd::after{content:"";position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
+.stk{position:absolute;font-size:28px;animation:float 4s ease-in-out infinite;pointer-events:none}
+.s1{right:200px;top:10px;animation-delay:-1s}.s2{right:-6px;top:230px;animation-delay:-2s}.s3{right:150px;top:250px;font-size:22px;animation-delay:-3s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-12px)}}
+.marquee{overflow:hidden;white-space:nowrap;background:var(--lime);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);margin:10px 0 20px;padding:6px 0;font-family:Silkscreen,monospace;font-size:14px}
+.marquee div{display:inline-block;animation:slide 22s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+.open .more{animation:pop .3s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(-8px) scale(.97)}}
+.win{transition:transform .15s,box-shadow .15s}
+.win:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.fx{position:fixed;pointer-events:none;z-index:30;font-size:18px}
+body.rec .cd-wrap,body.rec .stk,body.rec .marquee{display:none}
+@media(max-width:760px){.cd-wrap{position:static;margin-top:22px;display:inline-block}.cd{width:110px;height:110px}.cd::after{width:28px;height:28px;margin:-14px 0 0 -14px}.stk{display:none}}
+
+/* XP hill + keychain + strips + cards */
+:root{--pink:#E8505B;--lilac:#A9C9F2;--ice:#BFE0FF;--lime:#FFE98A;--paper:#FFF9E6}
+body{background:radial-gradient(ellipse 70% 12% at 20% 16%,rgba(255,255,255,.9),transparent 70%),radial-gradient(ellipse 55% 9% at 82% 30%,rgba(255,255,255,.85),transparent 70%),radial-gradient(ellipse 140% 38% at 25% 108%,#6FBF45 0,#3E8E2F 55%,transparent 56%),radial-gradient(ellipse 120% 34% at 92% 112%,#4FA33A 0,#2F7A28 55%,transparent 56%),linear-gradient(#4E9BE6,#BFE0FF 70%);background-attachment:fixed}
+.script{font-family:'Pinyon Script',cursive;font-size:2.3rem;color:#B3121F;display:block;margin-top:14px;line-height:1}
+.cd-wrap{top:0;animation:swing 4.5s ease-in-out infinite;transform-origin:50% 0}
+.cd-wrap svg{width:190px;height:auto;display:block;overflow:visible}
+@keyframes swing{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.strip{overflow:hidden;white-space:nowrap;background:#fff;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:4px 0;font-size:1.25rem;color:#8FB0DC;margin-bottom:20px}
+.strip div{display:inline-block;animation:slide 45s linear infinite}
+.strip span{margin-right:18px}
+#projects{counter-reset:p}
+.win[data-proj]{counter-increment:p;background:#F6EDC9 radial-gradient(rgba(0,0,0,.09) 1px,transparent 1.5px) 0 0/6px 6px}
+.win[data-proj]::after{content:"#0" counter(p);position:absolute;top:42px;right:14px;font-family:Silkscreen,monospace;font-size:13px;background:var(--ink);color:#fff;padding:1px 8px}
+.win[data-proj]{position:relative}
+.win[data-proj] h3{font-family:Silkscreen,monospace;text-transform:uppercase;font-size:1.05rem;color:#B3121F}
+#field{position:relative;height:220px;margin-top:12px;border:2px dashed var(--ink);overflow:hidden;background:rgba(191,224,255,.5)}
+.bug{position:absolute;font-size:30px;background:none;border:0;cursor:pointer}
+@media(max-width:760px){.cd-wrap svg{width:130px}}
+
+/* responsive + night + boot + stats */
+html{overflow-x:hidden}
+#night{background:var(--lime);color:var(--ink);border:2px solid #fff;border-radius:6px;padding:4px 10px;font:inherit;font-weight:700;cursor:pointer}
+.cd-wrap{cursor:pointer}
+.btn.sm{min-height:40px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:6px}
+.stats div{background:#fff;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:12px;text-align:center}
+.stats b{display:block;font-family:Silkscreen,monospace;font-size:2rem;color:#B3121F;line-height:1.1}
+.stats span{font-size:14px;font-weight:700}
+#boot{position:fixed;inset:0;z-index:100;background:#120B33;color:#FFE98A;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:opacity .4s}
+#boot.out{opacity:0;pointer-events:none}
+.bbar{width:240px;height:18px;border:2px solid #FFE98A;margin:0 auto 14px;padding:2px}
+.bbar i{display:block;height:100%;width:0;background:#FF8FD0;animation:fillb 1.6s steps(8) forwards}
+@keyframes fillb{to{width:100%}}
+#boot small{opacity:.7;font-size:11px}
+@media(max-width:960px){.cd-wrap{position:static;display:inline-block;margin-top:20px}.stk{display:none}}
+@media(max-width:600px){
+ .wrap{padding:0 14px}
+ #hud{padding:8px 12px;gap:8px;font-size:11px}
+ #hud .bar{min-width:70px}
+ #badges{gap:4px}.badge{font-size:16px}
+ nav{gap:8px}nav a{font-size:12px;padding:3px 10px}
+ header{padding:20px 0}
+ .script{font-size:1.9rem}
+ .btn{font-size:13px;padding:10px 14px}
+ .win .body{padding:14px}
+ .strip{font-size:1rem}
+ .marquee{font-size:12px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ #field{height:260px}.bug{font-size:40px}
+}
+@media(min-width:961px){h1{max-width:calc(100% - 230px)}header p{max-width:min(52ch,calc(100% - 230px))}}
+.cd-wrap{z-index:1}
+footer{color:#fff;text-shadow:1px 1px 0 var(--ink)}
+
+/* night mode v2 */
+#night.sw{position:relative;width:66px;height:30px;padding:0 7px;display:inline-flex;align-items:center;justify-content:space-between;font-size:14px;background:#FFE98A;border:2px solid #fff;border-radius:99px;cursor:pointer;transition:background .3s}
+#night.sw i{position:absolute;left:2px;top:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.4);transition:transform .3s}
+#night.sw[aria-checked="true"]{background:#5B3FE0}
+#night.sw[aria-checked="true"] i{transform:translateX(36px)}
+@keyframes twinkle{from{opacity:.5}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none!important}}
+
+
+/* combined theme: clean lavender + Y2K accents */
+:root{--bg:#f8f6ff;--surface:#fff;--surface2:#f0ebff;--text:#242033;--muted:#777187;--line:#e8e2f5;--acc:#7957d5;--accd:#6040b7;--sh:0 16px 45px rgba(65,43,120,.09);--ink:#242033}
+body{font-family:'DM Sans',system-ui,sans-serif;font-size:16px;color:var(--text);background:radial-gradient(circle at 8% 5%,#f3dff0,transparent 25rem),radial-gradient(circle at 94% 25%,#dff3f6,transparent 22rem),var(--bg);background-attachment:fixed}
+body.night{--bg:#171421;--surface:#211d2e;--surface2:#2b243b;--text:#f5f0ff;--muted:#b3a9c6;--line:#393149;--acc:#b69aff;--accd:#d0bdff;--sh:0 16px 45px rgba(0,0,0,.25);--ink:#f5f0ff;background:radial-gradient(circle at 8% 5%,#3b293d,transparent 25rem),radial-gradient(circle at 94% 25%,#20363b,transparent 22rem),var(--bg);background-attachment:fixed}
+body.night::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1.5px 1.5px at 10% 12%,#fff,transparent),radial-gradient(1px 1px at 28% 30%,#fff,transparent),radial-gradient(2px 2px at 40% 9%,#FFE98A,transparent),radial-gradient(1.5px 1.5px at 62% 16%,#9FE8FF,transparent),radial-gradient(1px 1px at 76% 34%,#fff,transparent),radial-gradient(2px 2px at 86% 8%,#fff,transparent),radial-gradient(1.5px 1.5px at 94% 28%,#FFB6D5,transparent),radial-gradient(1px 1px at 16% 48%,#fff,transparent);animation:twinkle 3.5s ease-in-out infinite alternate}
+body.night::after{content:"";position:fixed;top:90px;right:6%;width:54px;height:54px;border-radius:50%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 35% 35%,#FFFBE0,#FFE98A 60%,#F4C531);box-shadow:0 0 34px 8px rgba(255,233,138,.4)}
+#hud{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);color:var(--text);border-bottom:1px solid var(--line)}
+#hud .bar{background:var(--line);border:0;height:10px}
+#hud .fill{background:linear-gradient(90deg,var(--acc),#f08fd0)}
+#mode{background:var(--acc);color:#fff;border:0;border-radius:10px;font:600 .8rem 'DM Sans',sans-serif}
+#night.sw{border-color:var(--line)}
+nav{padding:12px 0}
+nav a,nav a:hover{background:none;border:0;box-shadow:none;border-radius:0;padding:2px 6px;font:600 .88rem 'DM Sans',sans-serif;color:var(--muted)}
+nav a:hover{color:var(--acc)}
+.tag{background:none;border:0;box-shadow:none;padding:0;color:var(--acc);font-size:.72rem;letter-spacing:1px}
+.tag::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#6bbf91;box-shadow:0 0 0 4px rgba(107,191,145,.18);margin-right:9px}
+header{padding:48px 0 36px}
+h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(2.8rem,7vw,4.8rem);letter-spacing:-3px;line-height:1.02;-webkit-text-stroke:0;background-image:linear-gradient(100deg,#7957d5,#e060b0,#2bb8d4,#7957d5);background-size:300% 100%;-webkit-background-clip:text;background-clip:text}
+header p{color:var(--muted);font-size:1.05rem}
+.btn{font:700 .9rem 'DM Sans',sans-serif;border-radius:13px;border:1px solid var(--acc);background:var(--acc);color:#fff;box-shadow:none;padding:11px 18px;transition:transform .2s,background .2s}
+.btn.alt{background:var(--surface);color:var(--text);border-color:var(--line)}
+.btn:hover{transform:translateY(-3px);box-shadow:none;background:var(--accd);color:#fff}
+.btn.alt:hover{background:var(--surface2);color:var(--text)}
+.btn.sm{padding:7px 13px;font-size:.8rem;box-shadow:none}
+.cd-wrap{animation:none;transform:rotate(3deg);background:linear-gradient(145deg,var(--surface),var(--surface2));border:1px solid var(--line);border-radius:36px;box-shadow:var(--sh);padding:18px 26px 8px;top:6px}
+.cd-wrap::before{content:"SIDE A / TUSHTI'S PLAYLIST";display:block;font:.55rem Silkscreen,monospace;letter-spacing:1px;color:var(--muted);margin-bottom:6px}
+.cd-wrap svg{animation:swing 4.5s ease-in-out infinite;transform-origin:50% 0;width:150px}
+.stk{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:7px 11px;box-shadow:var(--sh);font:.68rem Silkscreen,monospace;color:var(--muted);animation:none;white-space:nowrap}
+.s1{right:-8px;top:-4px;transform:rotate(7deg)}.s2{right:170px;top:330px;transform:rotate(-6deg)}
+.marquee{background:color-mix(in srgb,var(--surface) 70%,transparent);border:solid var(--line);border-width:1px 0;box-shadow:none;color:var(--muted);font:.72rem Silkscreen,monospace;letter-spacing:1px;margin:6px 0 0}
+section{padding:52px 0}
+.stage-label{display:block;font:.68rem Silkscreen,monospace;color:var(--acc);letter-spacing:1.5px;margin-bottom:8px}
+h2{font:700 clamp(1.8rem,4vw,2.6rem)/1.1 'Space Grotesk',sans-serif;letter-spacing:-1.2px;margin-bottom:22px;color:var(--text)}
+.win,.win[data-proj]{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);overflow:hidden;transition:transform .2s,border-color .2s}
+.win:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:var(--acc)}
+.win>.title{background:var(--surface2);border-bottom:1px solid var(--line);color:var(--muted);font:.68rem Silkscreen,monospace;padding:9px 16px}
+.win h3,.win[data-proj] h3{font:700 1.2rem 'Space Grotesk',sans-serif;text-transform:none;color:var(--text)}
+.win p,.win li{color:var(--muted);font-size:.92rem}
+.win b{color:var(--text)}
+.win a:not(.btn){color:var(--acc);font-weight:600}
+.win[data-proj]::after{top:7px;right:14px;background:var(--surface);color:var(--acc);border:1px solid var(--line);border-radius:99px;font:.68rem 'DM Mono',monospace;padding:1px 9px}
+.win[data-proj]>.title span:last-child{visibility:hidden}
+.chips span{background:var(--surface2);color:var(--accd);border:0;border-radius:7px;font:.68rem 'DM Mono',monospace;padding:4px 9px}
+.more{border-top:1px solid var(--line)}
+#projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px}
+#projects>h2{grid-column:1/-1;margin-bottom:4px}
+#projects .win{margin-bottom:0}
+.stats div{background:var(--surface2);border:1px solid var(--line);border-radius:17px;box-shadow:none;color:var(--text)}
+.stats b{font:700 1.6rem 'Space Grotesk',sans-serif;color:var(--text)}
+#field{background:var(--surface2);border:1px dashed var(--line);border-radius:14px}
+#toast{background:var(--text);color:var(--bg);border-radius:12px;font:500 .82rem 'DM Sans',sans-serif}
+footer{color:var(--muted);text-shadow:none;border-top:1px solid var(--line);padding:24px 0 40px}
+@media(min-width:961px){h1{max-width:calc(100% - 290px)}header p{max-width:min(52ch,calc(100% - 290px))}}
+@media(max-width:960px){.cd-wrap{margin-top:22px}.stk{display:none}}
+@media(max-width:760px){#projects{grid-template-columns:1fr}}
+@media(max-width:600px){h1{letter-spacing:-2px}.cd-wrap svg{width:110px}}
+
+/* about photo */
+.about-grid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start;margin-bottom:22px}
+.about-grid .win{margin-bottom:0}
+.polaroid{margin:8px 0 0;background:var(--surface);padding:12px 12px 14px;border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh);transform:rotate(-3deg);position:relative}
+.polaroid img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:4px}
+.polaroid figcaption{font:.58rem Silkscreen,monospace;color:var(--muted);text-align:center;margin-top:11px;letter-spacing:1px}
+.polaroid::before{content:"";position:absolute;top:-11px;left:50%;width:74px;height:22px;margin-left:-37px;background:rgba(243,223,240,.9);border:1px solid var(--line);transform:rotate(3deg)}
+.polaroid::after{content:"⭐";position:absolute;right:-12px;bottom:34px;font-size:28px}
+@media(max-width:700px){.about-grid{grid-template-columns:1fr}.polaroid{width:220px;margin:6px auto 4px}}
+
+/* two photos */
+.photos{position:relative;padding-bottom:78px}
+.polaroid.small{position:absolute;width:116px;right:-30px;bottom:0;margin:0;padding:7px 7px 9px;transform:rotate(6deg);z-index:2}
+.polaroid.small img{aspect-ratio:3/4;object-position:50% 25%}
+.polaroid.small figcaption{font-size:.45rem;margin-top:7px}
+.polaroid.small::before{width:46px;height:15px;margin-left:-23px;top:-8px;background:rgba(223,243,246,.92)}
+.polaroid.small::after{content:none}
+@media(max-width:700px){.photos{width:230px;margin:0 auto}}
+</style>
+</head>
+<body>
+<div id="boot" class="pix" role="dialog" aria-label="Loading"><div><div class="script" style="color:#fff;margin:0">Tushti Savarn</div><p style="margin:14px 0 10px">LOADING PORTFOLIO...</p><div class="bbar"><i></i></div><small>tap anywhere to skip</small></div></div>
+<div id="hud" class="pix">
+  <span id="lvl">LVL 1</span>
+  <div class="bar" aria-label="XP"><div class="fill" id="fill"></div></div>
+  <span id="xpt">0 XP</span>
+  <span id="badges"><span class="badge" id="b1" title="Star Collector">⭐</span><span class="badge" id="b2" title="Explorer">🗺️</span><span class="badge" id="b3" title="Project Fan">💿</span><span class="badge" id="b4" title="Bug Squasher">🐛</span></span>
+  <button id="night" class="sw" role="switch" aria-checked="false" aria-label="Night mode"><span>☀️</span><span>🌙</span><i></i></button><button id="mode">Recruiter mode</button>
+</div>
+
+<div class="wrap">
+<nav class="pix"><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#writing">Writing</a><a href="#arcade">Arcade</a><a href="#contact">Contact</a></nav>
+
+<header>
+  <span class="tag pix">OPEN TO INTERNSHIP & FRESHER ROLES</span>
+  <span class="script">Hello, I'm</span>
+  <h1>Tushti Savarn</h1>
+  <p>MCA '27 · Software Engineering &amp; Applied AI. I enjoy building useful things with code, from web apps and recommendation systems to AI-powered tools. Explore the stages, collect the ⭐ stars and level up. Short on time? Try Recruiter mode.</p>
+  <div class="cd-wrap" aria-hidden="true"><svg viewBox="0 0 200 270" role="img" aria-label="Keychain with tags">
+ <circle cx="100" cy="22" r="16" fill="none" stroke="#8a93a3" stroke-width="5"/>
+ <line x1="100" y1="38" x2="100" y2="92" stroke="#8a93a3" stroke-width="3" stroke-dasharray="4 3"/>
+ <g transform="rotate(-16 100 108)"><rect x="42" y="92" width="116" height="32" rx="6" fill="#E23B4D" stroke="#2A1A4A" stroke-width="2.5"/><text x="100" y="114" text-anchor="middle" font-family="Silkscreen,monospace" font-size="15" fill="#fff">2026!!</text></g>
+ <rect x="14" y="138" width="172" height="52" fill="#fff" stroke="#2A1A4A" stroke-width="2.5"/>
+ <rect x="14" y="138" width="46" height="52" fill="#BFE0FF" stroke="#2A1A4A" stroke-width="2.5"/>
+ <rect x="22" y="152" width="30" height="22" rx="3" fill="#B3121F"/>
+ <text x="123" y="171" text-anchor="middle" font-family="Silkscreen,monospace" font-size="15" fill="#B3121F">TUSHTI</text>
+ <g transform="rotate(12 140 222)"><rect x="96" y="208" width="90" height="28" rx="14" fill="#FFB6D5" stroke="#2A1A4A" stroke-width="2.5"/><text x="141" y="227" text-anchor="middle" font-family="Silkscreen,monospace" font-size="13" fill="#2A1A4A">AI/ML</text></g>
+ <polygon points="40,205 46,219 62,220 50,230 54,246 40,237 26,246 30,230 18,220 34,219" fill="#FFE98A" stroke="#2A1A4A" stroke-width="2.5"/>
+</svg></div>
+  <span class="stk s1" aria-hidden="true">currently building ✦</span><span class="stk s2" aria-hidden="true">curiosity.exe</span>
+  <div class="btns">
+    <a class="btn" href="#projects">See projects</a>
+    <a class="btn alt" href="Tushti_Savarn.pdf">Resume</a><a class="btn" href="#contact">Contact</a>
+  </div>
+</header>
+<div class="marquee" aria-hidden="true"><div>AI/ML ★ GENAI ★ RAG ★ SDE ★ PYTHON ★ TYPESCRIPT ★ LANGCHAIN ★ FAISS ★ OPEN TO WORK ★ AI/ML ★ GENAI ★ RAG ★ SDE ★ PYTHON ★ TYPESCRIPT ★ LANGCHAIN ★ FAISS ★ OPEN TO WORK ★ </div></div>
+
+<section id="about" data-stage="About">
+  <button class="star" data-s="1" aria-label="Collect star">⭐</button>
+  <h2><small class="stage-label">STAGE 01 / THE PERSON BEHIND THE CODE</small>A little about me.</h2>
+  <div class="about-grid">
+    <div class="photos">
+      <figure class="polaroid">
+        <img src="photo.jpg" width="640" height="800" loading="lazy" alt="Portrait of Tushti Savarn">
+        <figcaption>TUSHTI SAVARN / MCA '27</figcaption>
+      </figure>
+      <figure class="polaroid small">
+        <img src="photo2.jpg" width="420" height="560" loading="lazy" alt="Second portrait of Tushti Savarn">
+        <figcaption>SIDE B</figcaption>
+      </figure>
+    </div>
+    <div class="win"><div class="title"><span>about_me.txt</span><span>_ □ x</span></div>
+    <div class="body">
+      <p>I'm in my final MCA year at Banasthali Vidyapith, focused on AI/ML and full-stack development. I interned as an AI and frontend developer at Onyatrips Tech, and I build GenAI apps like RAG chatbots and recommendation systems.</p>
+      <p>I enjoy understanding how things work, experimenting with ideas and turning what I learn into something people can use. Outside coursework I write about what I learn and contribute to developer communities.</p>
+    </div></div>
+  </div>
+  <div class="stats" aria-label="Player stats">
+    <div><b data-n="4">0</b><span>Internship roles</span></div>
+    <div><b data-n="5">0</b><span>Projects</span></div>
+    <div><b data-n="6">0</b><span>Certificates</span></div>
+    <div><b>'27</b><span>MCA batch</span></div>
+  </div>
+</section>
+
+<section id="projects" data-stage="Projects">
+  <button class="star" data-s="2" aria-label="Collect star">⭐</button>
+  <h2><small class="stage-label">STAGE 02 / SELECTED WORK</small>Things I've built.</h2>
+  <div class="win" data-proj>
+    <div class="title"><span>techlens_ai.exe</span><span>_ □ x</span></div>
+    <div class="body">
+      <h3>TechLens AI: chat with technical PDFs</h3>
+      <p>Upload multiple PDFs, ask questions in plain language, and get answers grounded in the documents, with references to the source file and page.</p>
+      <div class="chips"><span>Python</span><span>Streamlit</span><span>LangChain</span><span>Gemini embeddings</span><span>FAISS</span><span>Groq</span></div>
+      <div class="links"><a class="btn sm " href="https://github.com/TushtiSavarn/TechLens-AI">Code</a><button class="btn sm alt play">Details ▶</button></div>
+      <div class="more"><ul><li>PDF text is split into chunks, embedded and stored in a FAISS index; the best matches go to the LLM.</li><li>Answers point back to the source document and page.</li><li>Keeps the last 5 question-answer pairs so follow-up questions work.</li><li>Started from a tutorial and customised for technical-document Q&A.</li></ul></div>
+    </div>
+  </div>
+  <div class="win" data-proj>
+    <div class="title"><span>hallyumatch.exe</span><span>_ □ x</span></div>
+    <div class="body">
+      <h3>HallyuMatch AI: K-drama recommender</h3>
+      <p>A machine learning web app that helps you discover K-dramas similar to ones you already like.</p>
+      <div class="chips"><span>Python</span><span>Flask</span><span>scikit-learn</span><span>NLP</span><span>TF-IDF</span><span>Cosine similarity</span></div>
+      <div class="links"><a class="btn sm " href="https://github.com/TushtiSavarn/HallyuMatch-AI---Discover-Your-Next-K-Drama-Obsession">Code</a><a class="btn sm " href="https://huggingface.co/spaces/tushtisavarn/HallyuMatch-AI">Live demo</a><button class="btn sm alt play">Details ▶</button></div>
+      <div class="more"><ul><li>Uses TF-IDF vectorisation and cosine similarity to find related dramas.</li><li>Built as a Flask app with a scikit-learn model and hosted on Hugging Face Spaces.</li><li>I wrote up how it was built: <a href="https://medium.com/@tushtisavran/how-i-created-hallyuai-kdrama-recomedation-system-so-can-you-487f03489adc">Medium article</a>.</li></ul></div>
+    </div>
+  </div>
+  <div class="win" data-proj>
+    <div class="title"><span>moodmuse.exe</span><span>_ □ x</span></div>
+    <div class="body">
+      <h3>MoodMuse: mood-based music finder</h3>
+      <p>A Chrome extension that recommends music from your mood. Describe how you feel and it finds songs that match.</p>
+      <div class="chips"><span>JavaScript</span><span>Chrome Extension</span><span>YouTube Data API</span></div>
+      <div class="links"><a class="btn sm " href="https://github.com/TushtiSavarn/Moodmuse-ai-music-recommender">Code</a><button class="btn sm alt play">Details ▶</button></div>
+      <div class="more"><ul><li>You describe your mood in words and the extension interprets it into a music search.</li><li>Uses the YouTube Data API to find matching songs, so you skip manual searching.</li></ul></div>
+    </div>
+  </div>
+  <div class="win" data-proj>
+    <div class="title"><span>crimelink.exe</span><span>_ □ x</span></div>
+    <div class="body">
+      <h3>CrimeLink: online crime reporting system</h3>
+      <p>A web platform where citizens can report crimes securely, and police and admins manage the investigations.</p>
+      <div class="chips"><span>PHP</span><span>MySQL</span><span>HTML</span><span>CSS</span></div>
+      <div class="links"><a class="btn sm " href="https://github.com/TushtiSavarn/CrimeLink">Code</a><button class="btn sm alt play">Details ▶</button></div>
+      <div class="more"><ul><li>Citizens can submit reports, upload evidence, send emergency SOS alerts and track case status.</li><li>Police and admin users manage reports and investigations from their own side of the system.</li></ul></div>
+    </div>
+  </div>
+  <div class="win" data-proj>
+    <div class="title"><span>eduvision.exe</span><span>_ □ x</span></div>
+    <div class="body">
+      <h3>EduVision: student performance analysis</h3>
+      <p>A full-stack ML web app that predicts and analyzes student performance from academic and behavioral data.</p>
+      <div class="chips"><span>Python</span><span>Machine Learning</span><span>Data Analysis</span><span>Django</span></div>
+      <div class="links"><a class="btn sm " href="https://github.com/TushtiSavarn/EduVision">Code</a><button class="btn sm alt play">Details ▶</button></div>
+      <div class="more"><ul><li>Combines data analysis, ML models and a Django web app.</li><li>Gives insights to both students and educators.</li><li>Team project of three; I worked on the machine learning pipeline.</li><li>Evaluated on a synthetic dataset, so results do not reflect real-world performance.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" data-stage="Experience">
+  <button class="star" data-s="3" aria-label="Collect star">⭐</button>
+  <h2><small class="stage-label">STAGE 03 / EXPERIENCE &amp; EDUCATION</small>Where I've contributed.</h2>
+  <div class="win"><div class="title"><span>onyatrips.log</span><span>_ □ x</span></div>
+    <div class="body"><h3>Onyatrips Tech: AI Intern and Frontend Developer Intern</h3><p>Remote. AI Intern, May to Aug 2026. Frontend Developer Intern, Aug 2026.</p>
+      <ul>
+        <li>Built a weather- and season-aware packing recommender in TypeScript using rule-based logic, combining seasonal and weather conditions into duplicate-free recommendations.</li>
+        <li>Worked on travel data scraping and processing: extraction, cleaning, validation, categorization, deduplication and image handling.</li>
+        <li>Ran an AI research sprint on how major travel platforms use AI for personalization, search and recommendations, then proposed AI projects with prioritization and a 90-day roadmap.</li>
+        <li>Frontend: form validation, error handling, loading states and API response handling; tested flows end to end, including results rendering, navigation and sharing.</li>
+        <li>Worked with Git feature branches, code reviews and pull requests.</li>
+      </ul></div></div>
+  <div class="win"><div class="title"><span>earlier.log</span><span>_ □ x</span></div>
+    <div class="body">
+      <p><b>Teachnook, AI Intern</b> (May to Jul 2024, remote): ML in Python and Jupyter, including logistic regression, clustering and neural networks, plus data preprocessing.</p>
+      <p><b>GirlScript Summer of Code, Contributor</b> (Apr to Jul 2024): open-source contributions and collaborative Git workflows.</p>
+      <p><b>Maximally, Content Writer</b> (Aug to Sep 2025, remote): wrote technical and educational articles for AI hackathons.</p>
+    </div></div>
+  <div class="win"><div class="title"><span>education.sys</span><span>_ □ x</span></div>
+    <div class="body">
+      <h3>MCA, Banasthali Vidyapith (Jul 2025 to May 2027)</h3><p>Grade: 8.03. Coursework: Distributed Computing, Big Data Analytics, AI & Machine Learning, Design & Analysis of Algorithms, Operating Systems, Data Communications & Networks.</p>
+      <h3>BCA, Banasthali Vidyapith (Jul 2022 to May 2025)</h3><p>CGPA: 8.49</p>
+    </div></div>
+  <div class="win"><div class="title"><span>certs.zip</span><span>_ □ x</span></div>
+    <div class="body"><ul>
+      <li>AWS Educate Machine Learning Foundations, AWS (2025)</li>
+      <li>Introduction to Generative AI, Google (2023)</li>
+      <li>Responsible AI: Applying AI Principles with Google Cloud, Google (2024)</li>
+      <li>DSA with Java, Apna College (2024)</li>
+      <li>The Complete 2024 Web Development Bootcamp, Udemy (2024)</li>
+      <li>Fundamentals of Cloud Computing, Udemy (2024)</li>
+    </ul></div></div>
+</section>
+
+<section id="skills" data-stage="Skills">
+  <button class="star" data-s="4" aria-label="Collect star">⭐</button>
+  <h2><small class="stage-label">STAGE 04 / TOOLKIT</small>What I work with.</h2>
+  <div class="grid">
+    <div class="win"><div class="title"><span>GenAI</span></div><div class="body">RAG, LangChain, embeddings, FAISS, Gemini and Groq APIs, prompt design</div></div>
+    <div class="win"><div class="title"><span>ML & Data</span></div><div class="body">Python, pandas, NumPy, scikit-learn, NLP, TF-IDF, recommendation systems, EDA</div></div>
+    <div class="win"><div class="title"><span>Software</span></div><div class="body">Python, Java, C++, TypeScript, JavaScript, SQL, HTML/CSS, REST APIs, Flask, Django, Streamlit, PHP, MySQL</div></div>
+    <div class="win"><div class="title"><span>Tools</span></div><div class="body">Git, GitHub (branches, PRs), Hugging Face Spaces</div></div>
+    <div class="win"><div class="title"><span>CS Core</span></div><div class="body">DSA (with Java), Operating Systems, Distributed Computing, Design & Analysis of Algorithms</div></div>
+  </div>
+</section>
+
+<section id="writing" data-stage="Writing">
+  <button class="star" data-s="5" aria-label="Collect star">⭐</button>
+  <h2><small class="stage-label">STAGE 05 / NOTES FROM THE JOURNEY</small>Things I've written.</h2>
+  <div class="win"><div class="title"><span>profiles.txt</span><span>_ □ x</span></div>
+    <div class="body"><p>I write about what I build and practice problem solving.</p>
+      <div class="links"><a class="btn sm" href="https://medium.com/@tushtisavran">Medium</a><a class="btn sm alt" href="https://leetcode.com/u/Tushti_123">LeetCode</a><a class="btn sm" href="https://github.com/TushtiSavarn">GitHub</a></div>
+      <ul style="margin-top:12px">
+        <li><a href="https://medium.com/@tushtisavran/how-i-created-hallyuai-kdrama-recomedation-system-so-can-you-487f03489adc">How I created HallyuAI, a K-drama recommendation system</a></li>
+        <li><a href="https://medium.com/@tushtisavran/i-did-dsa-every-day-for-32-days-heres-what-i-learned-b73fa2345b99">I Did DSA Every Day for 32 Days. Here's What I Learned.</a></li>
+        <li><a href="https://medium.com/@tushtisavran/introducing-generative-ai-with-aws-my-journey-through-partyrock-llm-learning-8c2715c7cdc8">Introducing Generative AI with AWS: My Journey Through PartyRock and LLM Learning</a></li>
+        <li><a href="https://medium.com/@tushtisavran/my-first-github-repository-where-my-tech-journey-quietly-began-f7babc556903">My First GitHub Repository: Where My Tech Journey Quietly Began</a></li>
+      </ul></div></div>
+</section>
+
+<section id="arcade" data-stage="Arcade">
+  <button class="star" data-s="7" aria-label="Collect star">⭐</button>
+  <h2><small class="stage-label">BONUS STAGE / ARCADE</small>Take a quick break.</h2>
+  <div class="win"><div class="title"><span>bug_squash.exe</span><span>_ □ x</span></div>
+    <div class="body"><p>Squash the bugs before time runs out. Score 10 or more for +20 XP.</p>
+      <div class="links"><button class="btn sm" id="go">Start</button><span class="pix" id="gs" style="font-size:13px">Score 0 | Time 15</span></div>
+      <div id="field" aria-label="Game area"></div></div></div>
+</section>
+
+<section id="contact" data-stage="Contact">
+  <button class="star" data-s="6" aria-label="Collect star">⭐</button>
+  <h2><small class="stage-label">FINAL STAGE / LET'S CONNECT</small>Have something interesting in mind?</h2>
+  <div class="win"><div class="title"><span>fanmail.txt</span><span>_ □ x</span></div>
+    <div class="body"><p>Open to SDE, AI/ML and GenAI internship and fresher roles. Pick a channel:</p>
+      <div class="btns">
+        <a class="btn" href="mailto:tushtisavran@gmail.com">✉ Email</a>
+        <button class="btn alt" id="cp">Copy email</button>
+        <a class="btn" href="https://www.linkedin.com/in/tushti-savarn/">LinkedIn</a>
+        <a class="btn alt" href="https://github.com/TushtiSavarn">GitHub</a>
+        <a class="btn" href="https://leetcode.com/u/Tushti_123">LeetCode</a>
+        <a class="btn alt" href="https://medium.com/@tushtisavran">Medium</a>
+        <a class="btn" href="Tushti_Savarn.pdf">Resume</a>
+      </div></div></div>
+</section>
+<footer class="pix" style="font-size:12px">© Tushti Savarn. psst: try ↑ ↑ ↓ ↓ ← → ← → B A, or tap the keychain 3 times</footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+var xp=0,stars=new Set(),seen=new Set(),opened=new Set(),got={};
+var $=function(i){return document.getElementById(i)};
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('show')},2200)}
+function add(n){xp=Math.min(xp+n,100);$('fill').style.width=xp+'%';$('xpt').textContent=xp+' XP';$('lvl').textContent='LVL '+(Math.floor(xp/25)+1)}
+function badge(id,msg){if(got[id])return;got[id]=1;burst(innerWidth/2,innerHeight/3);$(id).classList.add('on');toast('Achievement: '+msg)}
+document.querySelectorAll('.star').forEach(function(s){s.onclick=function(ev){
+  if(s.classList.contains('got'))return;s.classList.add('got');stars.add(s.dataset.s);add(5);burst(ev.clientX,ev.clientY);toast('+5 XP ⭐');
+  if(stars.size===document.querySelectorAll(".star").length)badge('b1','Star Collector')}});
+document.querySelectorAll('.play').forEach(function(b){b.onclick=function(){
+  var w=b.closest('.win');w.classList.toggle('open');b.textContent=w.classList.contains('open')?'Close ■':'Details ▶';
+  if(!opened.has(w)){opened.add(w);add(20);toast('+20 XP');if(opened.size===document.querySelectorAll("[data-proj]").length)badge('b3','Project Fan')}}});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting&&!seen.has(e.target.id)){seen.add(e.target.id);add(10);if(seen.size===document.querySelectorAll("section").length)badge('b2','Explorer')}})},{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('section').forEach(function(s){io.observe(s)});
+$('mode').onclick=function(){var r=document.body.classList.toggle('rec');this.textContent=r?'Game mode':'Recruiter mode'};
+
+var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function burst(x,y){if(calm)return;var em=['✨','⭐','💖','💿','🌸'];
+  for(var i=0;i<12;i++){var e=document.createElement('span');e.className='fx';e.textContent=em[i%5];e.style.left=x+'px';e.style.top=y+'px';document.body.appendChild(e);
+    var a=Math.PI*2*i/12,d=60+Math.random()*60;
+    e.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+Math.cos(a)*d+'px,'+(Math.sin(a)*d-20)+'px) scale(.4)',opacity:0}],{duration:800,easing:'ease-out'}).onfinish=(function(n){return function(){n.remove()}})(e)}}
+var lastT=0;
+document.addEventListener('pointermove',function(ev){
+  if(calm||ev.pointerType!=='mouse'||document.body.classList.contains('rec'))return;
+  var n=Date.now();if(n-lastT<70)return;lastT=n;
+  var e=document.createElement('span');e.className='fx';e.textContent='✦';e.style.cssText='left:'+ev.clientX+'px;top:'+ev.clientY+'px;color:#ff5fc1;font-size:14px';document.body.appendChild(e);
+  e.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'translateY(14px) scale(.3)'}],{duration:600}).onfinish=function(){e.remove()}});
+
+var G={on:0,sc:0,t:15,iv:0,sp:0,paid:0};
+function upd(){$('gs').textContent='Score '+G.sc+' | Time '+G.t}
+function spawn(){var f=$('field'),b=document.createElement('button');b.className='bug';b.textContent='🐛';b.setAttribute('aria-label','Bug');
+  b.style.left=Math.random()*(f.clientWidth-40)+'px';b.style.top=Math.random()*(f.clientHeight-40)+'px';
+  b.onclick=function(){G.sc++;upd();b.remove()};f.appendChild(b);setTimeout(function(){b.remove()},1400)}
+function endGame(){clearInterval(G.sp);clearInterval(G.iv);G.on=0;$('field').innerHTML='';
+  if(G.sc>=10&&!G.paid){G.paid=1;add(20);badge('b4','Bug Squasher')}else toast('Score '+G.sc+(G.sc>=10?'':'. Need 10 for XP'))}
+$('go').onclick=function(){if(G.on)return;G.on=1;G.sc=0;G.t=15;$('field').innerHTML='';upd();
+  G.sp=setInterval(spawn,650);G.iv=setInterval(function(){G.t--;upd();if(G.t<=0)endGame()},1000)};
+$('cp').onclick=function(){var m='tushtisavran@gmail.com';
+  if(navigator.clipboard){navigator.clipboard.writeText(m).then(function(){toast('Email copied')},function(){toast(m)})}else toast(m)};
+var kk=[38,38,40,40,37,39,37,39,66,65],ki=0;
+document.addEventListener('keydown',function(e){ki=(e.keyCode===kk[ki])?ki+1:(e.keyCode===kk[0]?1:0);
+  if(ki===kk.length){ki=0;burst(innerWidth/2,innerHeight/2);toast('Secret unlocked: BIAS MODE 💖');add(10);
+    var w=document.querySelector('.wrap');w.style.filter='hue-rotate(300deg)';setTimeout(function(){w.style.filter=''},6000)}});
+var hc=0;document.querySelector('h1').onclick=function(e){hc++;if(hc===5){hc=0;burst(e.clientX,e.clientY);toast('Annyeong! 💖 Hire me?')}};
+var T0=document.title;document.addEventListener('visibilitychange',function(){document.title=document.hidden?'Come back ✨':T0});
+console.log('%cHey, fellow dev 👀 Try the Konami code. tushtisavran@gmail.com','font-size:14px;color:#e23b4d');
+
+(function(){var bo=document.getElementById('boot');
+  function hide(){bo.classList.add('out');setTimeout(function(){bo.remove()},500)}
+  try{if(sessionStorage.getItem('boot')||calm){bo.remove();return}sessionStorage.setItem('boot','1')}catch(e){}
+  bo.onclick=hide;setTimeout(hide,1900)})();
+function setNight(n){document.body.classList.toggle('night',n);$('night').setAttribute('aria-checked',n?'true':'false');
+  try{localStorage.setItem('night',n?'1':'0')}catch(e){}}
+$('night').onclick=function(){setNight(!document.body.classList.contains('night'))};
+try{if(localStorage.getItem('night')==='1')setNight(true)}catch(e){}
+var so=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;so.unobserve(e.target);
+  e.target.querySelectorAll('[data-n]').forEach(function(el){var n=+el.dataset.n,t0=null;
+    function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/900,1);el.textContent=Math.round(n*p);if(p<1)requestAnimationFrame(step)}
+    if(calm)el.textContent=n;else requestAnimationFrame(step)})})},{threshold:.4});
+document.querySelectorAll('.stats').forEach(function(x){so.observe(x)});
+var kc=0;document.querySelector('.cd-wrap').onclick=function(e){kc++;if(kc>=3){kc=0;burst(e.clientX,e.clientY);toast('Secret unlocked: BIAS MODE 💖');add(10);
+  var w=document.querySelector('.wrap');w.style.filter='hue-rotate(300deg)';setTimeout(function(){w.style.filter=''},6000)}};
+</script>
+</body>
+</html>
